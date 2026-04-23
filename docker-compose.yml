@@ -1,0 +1,27 @@
+services:
+  comfyui:
+    image: my-comfyui:latest
+    container_name: comfyui
+
+    ports:
+      - "8188:8188"
+
+    volumes:
+      - ./models:/app/models
+      - ./output:/app/output
+      - ./input:/app/input
+
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=1,2
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility
+
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 2
+              device_ids: ["1","2"]   # 👈 核心
+              capabilities: [gpu]
+
+    restart: unless-stopped

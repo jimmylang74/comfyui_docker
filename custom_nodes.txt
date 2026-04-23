@@ -1,0 +1,4 @@
+https://github.com/ltdrdata/ComfyUI-Manager
+https://github.com/Fannovel16/comfyui_controlnet_aux
+
+
