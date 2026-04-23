@@ -1,0 +1,30 @@
+# >>> COMFYUI_DOCKER_PATCH START >>>
+#############################################################
+# Anything below will be patched to ~/.bashrc
+#############################################
+# 下面的内容是为了配合 comfyui docker 使用
+#
+#############################################################
+
+#export PATH="$HOME/mybin:$PATH"
+
+function comfyui_bash() {
+    docker exec -it comfyui bash
+}
+
+function comfyui_docker_down() {
+    docker compose -f ~/disk-5T/comfyUI-docker/docker-compose.yml down
+}
+function comfyui_docker_up() {
+    docker compose -f ~/disk-5T/comfyUI-docker/docker-compose.yml up -d
+}
+function comfyui_docker_restart() {
+        comfyui_docker_down
+        comfyui_docker_up
+}
+function comfyui_docker_log() {
+    docker compose -f ~/disk-5T/comfyUI-docker/docker-compose.yml logs comfyui -f
+}
+
+# <<< COMFYUI_DOCKER_PATCH END <<<
+
